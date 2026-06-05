@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h1>Notes</h1>
+        <button type="button" id="new-note" class="btn-icon" title="New note" aria-label="New note">+</button>
+      </header>
+      <ul id="note-list" class="note-list" role="list"></ul>
+      <p id="empty-list" class="empty-list">No notes yet. Create one.</p>
+    </aside>
+
+    <main class="editor-pane">
+      <div id="welcome" class="welcome">
+        <p>Select a note or create a new one.</p>
+      </div>
+
+      <div id="editor" class="editor hidden">
+        <header class="editor-header">
+          <input
+            type="text"
+            id="note-title"
+            class="note-title"
+            placeholder="Title"
+            spellcheck="true"
+            autocomplete="off"
+          />
+          <div class="editor-actions">
+            <span id="saved-indicator" class="saved-indicator" aria-live="polite"></span>
+            <button type="button" id="delete-note" class="btn-text danger">Delete</button>
+          </div>
+        </header>
+        <textarea
+          id="note-body"
+          class="note-body"
+          placeholder="Start writing…"
+          spellcheck="true"
+        ></textarea>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
